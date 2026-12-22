@@ -1,0 +1,13 @@
+{
+  "name": "我的衣橱 · 衣物与心愿单",
+  "short_name": "我的衣橱",
+  "description": "已拥有与想买衣物管理",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f2f2f7",
+  "theme_color": "#f2f2f7",
+  "lang": "zh-CN",
+  "scope": "./",
+  "orientation": "any",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
