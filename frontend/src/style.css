@@ -1,5 +1,7 @@
 :root {
   color-scheme: light dark;
+  /* 顶部安全区（刘海 / 状态栏）；HA iframe 里由 html.is-embedded 置 0 */
+  --safe-top: env(safe-area-inset-top, 0px);
   --bg: #f2f2f7;
   --surface: #fff;
   --surface-2: #f2f2f7;
@@ -64,7 +66,7 @@ button { cursor: pointer; }
 
 .app-shell { display: flex; flex-direction: column; height: 100%; }
 .app-header {
-  padding: max(16px, env(safe-area-inset-top)) 20px 12px;
+  padding: max(16px, var(--safe-top)) 20px 12px;
   display: flex; align-items: baseline; justify-content: space-between;
 }
 .app-header h1 { font-size: 26px; margin: 0; font-weight: 700; letter-spacing: -0.02em; }
@@ -249,3 +251,15 @@ label.btn { display: inline-flex; align-items: center; }
   border-radius: 999px; padding: 3px 8px; font-size: 12px;
 }
 .tag-chip button { border: 0; background: none; color: inherit; padding: 0 1px; font-size: 14px; line-height: 1; }
+
+
+/* ---------- HA ingress 面板（iframe）内：顶部安全区按 0 算 ----------
+   HA 侧边栏打开时页面套在 HA 自己的 iframe 里，状态栏和 HA 顶栏已经由
+   外层让开；但 iOS 在 iframe 里仍会把 env(safe-area-inset-top) 报成刘海
+   高度（约 59px），照它留白顶部会多出一大块空白。main.ts 检测到
+   「ingress 路径 + 在 iframe 里」时给 html 加 is-embedded，把 --safe-top
+   改成 0，与普通浏览器直开一致。底部安全区保持原样（悬浮栏仍要避开
+   手势条）。 */
+html.is-embedded {
+  --safe-top: 0px;
+}
