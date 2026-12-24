@@ -1,6 +1,7 @@
 name: 我的衣橱
 version: "0.1.1"
 slug: wardrobe
+url: https://github.com/ZHOUYAN20092010/wardrobe
 description: 衣物与心愿单管理（Vue 3 PWA + aiohttp + SQLite）
 arch:
   - aarch64
